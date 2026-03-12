@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MediBridge Pharmacy Portal</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+margin:0;
+background:#f4f7fb;
+}
+
+header{
+background:#0077B6;
+color:white;
+padding:20px;
+text-align:center;
+font-size:24px;
+font-weight:bold;
+}
+
+.subtitle{
+font-size:14px;
+opacity:0.9;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+margin-bottom:20px;
+}
+
+h2{
+color:#0077B6;
+margin-top:0;
+}
+
+input,button{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:14px;
+}
+
+button{
+background:#00BFA6;
+color:white;
+border:none;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+background:#009e8d;
+}
+
+.footer{
+text-align:center;
+padding:20px;
+font-size:13px;
+color:#777;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+MediBridge Pharmacy Portal
+
+<div class="subtitle">
+Upload medicine stock for rural healthcare access
+</div>
+
+</header>
+
+
+<div class="container">
+
+<div class="card">
+
+<h2>Pharmacy Details</h2>
+
+<input id="pharmacyName" placeholder="Pharmacy Name">
+<input id="ownerName" placeholder="Owner Name">
+<input id="phoneNumber" placeholder="Phone Number">
+<input id="location" placeholder="Location / Area">
+
+</div>
+
+
+<div class="card">
+
+<h2>Add Medicine</h2>
+
+<input id="medicineName" placeholder="Medicine Name">
+<input id="stock" placeholder="Stock Quantity">
+
+<button onclick="addMedicine()">Upload Medicine</button>
+
+</div>
+
+</div>
+
+
+<div class="footer">
+
+MediBridge — Bridging Healthcare to Rural Communities
+
+</div>
+
+
+<!-- Firebase -->
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAnGQoWMKRtVDy5VPrESbYcj7wwLMWh8so",
+  authDomain: "medibridge-33e84.firebaseapp.com",
+  projectId: "medibridge-33e84",
+  storageBucket: "medibridge-33e84.firebasestorage.app",
+  messagingSenderId: "115863336902",
+  appId: "1:115863336902:web:32147007c7dff59b7d64c7",
+  measurementId: "G-2SH9V6JXLF"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+
+window.addMedicine = async function(){
+
+const pharmacyName = document.getElementById("pharmacyName").value;
+const ownerName = document.getElementById("ownerName").value;
+const phoneNumber = document.getElementById("phoneNumber").value;
+const location = document.getElementById("location").value;
+
+const medicineName = document.getElementById("medicineName").value;
+const stock = document.getElementById("stock").value;
+
+if(medicineName === "" || stock === ""){
+
+alert("Please enter medicine details");
+return;
+
+}
+
+try{
+
+await addDoc(collection(db, "medicines"), {
+
+pharmacy: pharmacyName,
+owner: ownerName,
+phone: phoneNumber,
+location: location,
+medicine: medicineName,
+stock: stock
+
+});
+
+alert("Medicine uploaded successfully");
+
+document.getElementById("medicineName").value="";
+document.getElementById("stock").value="";
+
+}
+
+catch(error){
+
+alert("Upload failed: " + error);
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
